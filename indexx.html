@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine For You</title>
+<style>
+    body {
+        margin: 0;
+        background: #0f0f1a;
+        color: #00ffcc;
+        font-family: "Courier New", monospace;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .card {
+        text-align: left;
+        font-size: 18px;
+        white-space: pre-line;
+        border: 1px solid #00ffcc;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px #00ffcc;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { box-shadow: 0 0 10px #00ffcc; }
+        to { box-shadow: 0 0 30px #ff00aa; }
+    }
+
+    .heart {
+        position: absolute;
+        color: #ff4d6d;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh);
+            opacity: 0;
+        }
+        10% { opacity: 1; }
+        100% {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="code"></div>
+
+<script>
+const text = `if (valentine) {
+    myHeart = "You ❤️";
+}
+
+while (alive) {
+    love++;
+}
+
+console.log("Happy Valentine's Day 💕");`;
+
+let i = 0;
+const speed = 40;
+const codeDiv = document.getElementById("code");
+
+function typeWriter() {
+    if (i < text.length) {
+        codeDiv.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    }
+}
+
+typeWriter();
+
+// Create floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 500);
+</script>
+
+</body>
+</html>
